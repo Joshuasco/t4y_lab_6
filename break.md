@@ -1,4 +1,4 @@
-# Step 6: Break It on Purpose
+h# Step 6: Break It on Purpose
 
 This document tests and verifies the error handling and degradation behavior of the pipeline across three intentional failure scenarios specified in **Step 6** of the Day 6 Lab instructions.
 
@@ -105,3 +105,4 @@ For this lab, we **deliberately chose Option B (return a default)** in `to_recor
 | **1. Misspelled Host** | Invalid domain in `BASE_URL` | `except requests.exceptions.RequestException` | Printed user-friendly error message, returned `None`, no traceback | **Pass** |
 | **2. Aggressive Timeout** | `timeout=0.001` | `except requests.exceptions.Timeout` | Printed `"The request timed out."`, returned `None`, no traceback | **Pass** |
 | **3. Non-existent Field** | Missing/null keys in JSON record | `item.get(field, default)` | Populated fallback value, preserved full pipeline execution | **Pass** |
+

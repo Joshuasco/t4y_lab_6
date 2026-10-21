@@ -7,16 +7,36 @@ handles missing/malformed fields gracefully, and exports the records to CSV.
 
 import csv
 import sys
-from api.github import fetch_repos as api_fetch_repos
+import requests
+
+BASE_URL = "https://api.github.com/users/torvalds/repos"
 
 
 # Function 1: fetch_*
 def fetch_repos(username="torvalds", per_page=100):
+   
     """
-    Calls the GitHub API to fetch repositories for a user.
-    Returns parsed JSON data (list of dictionaries) or None if something went wrong.
+    Call the GitHub API to fetch public repositories for a given user.
+    Returns parsed JSON (list of repository dicts), or None if something went wrong.
     """
-    return api_fetch_repos(username=username, per_page=per_page)
+    url = f"https://api.github.com/users/{username}/repos"
+    params = {"per_page": per_page}
+    headers = {"User-Agent": "tech4youth-lab6-fetcher"}
+
+    try:
+        response = requests.get(url, params=params, headers=headers, timeout=20)
+        response.raise_for_status()
+    except requests.exceptions.Timeout:
+        print("The request timed out.")
+        return None
+    except requests.exceptions.HTTPError as err:
+        print(f"The API rejected the request: {err}")
+        return None
+    except requests.exceptions.RequestException as err:
+        print(f"Could not reach the service: {err}")
+        return None
+
+    return response.json()
 
 
 # Function 2: to_records
